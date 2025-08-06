@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-pink: #ff00ff;
+  --neon-cyan: #00ffff;
+  --neon-green: #39ff14;
+  --cyber-black: #0a0a0a;
+  --cyber-dark: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(135deg, var(--cyber-black) 0%, var(--cyber-dark) 100%);
+  color: var(--neon-cyan);
+  font-family: 'Orbitron', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-pink);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* Glitch effect */
+.glitch {
+  position: relative;
+  animation: glitch 2s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 0.3s infinite;
+  color: var(--neon-pink);
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-2 0.3s infinite;
+  color: var(--neon-cyan);
+  z-index: -2;
+}
+
+@keyframes glitch {
+  0%, 74%, 76%, 100% {
+    transform: translate(0);
+  }
+  75% {
+    transform: translate(-2px, 2px);
+  }
+}
+
+@keyframes glitch-1 {
+  0%, 74%, 76%, 100% {
+    transform: translate(0);
+  }
+  75% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes glitch-2 {
+  0%, 74%, 76%, 100% {
+    transform: translate(0);
+  }
+  75% {
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* Custom button styles */
+.cyber-btn {
+  @apply relative px-6 py-3 font-mono text-sm font-bold tracking-wider uppercase;
+  @apply bg-transparent border-2 border-neon-cyan text-neon-cyan;
+  @apply transition-all duration-300;
+  @apply hover:bg-neon-cyan hover:text-cyber-black hover:shadow-neon-cyan;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+}
+
+.cyber-btn-pink {
+  @apply border-neon-pink text-neon-pink;
+  @apply hover:bg-neon-pink hover:text-cyber-black hover:shadow-neon;
+}
+
+.cyber-btn-green {
+  @apply border-neon-green text-neon-green;
+  @apply hover:bg-neon-green hover:text-cyber-black hover:shadow-neon-green;
+}
+
+/* Status badges */
+.status-pending {
+  @apply bg-yellow-900/20 text-yellow-400 border border-yellow-400/30;
+}
+
+.status-approved {
+  @apply bg-green-900/20 text-neon-green border border-neon-green/30;
+}
+
+.status-rejected {
+  @apply bg-red-900/20 text-red-400 border border-red-400/30;
+}
+
+/* Table styling */
+.cyber-table {
+  @apply bg-cyber-dark/50 backdrop-blur-sm border border-neon-cyan/30;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+.cyber-table th {
+  @apply bg-cyber-gray/50 text-neon-cyan font-mono text-xs uppercase tracking-wider;
+  @apply border-b border-neon-cyan/30;
+}
+
+.cyber-table td {
+  @apply border-b border-cyber-gray/30;
+}
+
+.cyber-table tr:hover {
+  @apply bg-neon-cyan/5;
+}
